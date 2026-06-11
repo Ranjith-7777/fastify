@@ -359,6 +359,18 @@ Final step is to export the Fastify app instance to Firebase's own
 exports.app = onRequest(fastifyApp)
 ```
 
+> [!NOTE]
+> Fastify routes are handled by a single Firebase Function entry point.
+> Exporting the Fastify application with:
+>
+> ```js
+> exports.app = onRequest(fastifyApp)
+> ```
+>
+> does not create a separate Firebase Function for each Fastify route or endpoint.
+> Routes such as `/users`, `/orders`, and `/products` are all served through
+> the same exported function and routed internally by Fastify.
+
 ### Local test
 
 Install the Firebase tools functions so you can use the CLI:
